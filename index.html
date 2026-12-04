@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMO Suscripciones · Huerto Mantagua (ficticio)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo-kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--dk-accent:#f0b429;--ink:#2b2a1f;--olive:#5c6b2f;--leaf:#8bb04a;--sun:#f0b429;--bg:#f4f1e4;--line:#ddd6bd;--mute:#76735f;--bad:#c2410c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+.top{background:var(--olive);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+.top b{font-size:1.25rem}.top small{opacity:.8}
+.sw{display:flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;align-items:center}
+.sw button{border:0;background:none;color:#fff;padding:.45rem .9rem;border-radius:999px;font:700 14px "Bricolage Grotesque";cursor:pointer}
+.sw button.on{background:var(--sun);color:var(--ink)}
+.wrap{max-width:1080px;margin:1.2rem auto;padding:0 1rem 5rem}
+.view{display:none}.view.on{display:block}
+.g2{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.2rem}
+h2{font-size:1.15rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.plan{display:flex;gap:1rem;align-items:center}
+.plan img{width:110px;height:110px;border-radius:18px;object-fit:cover}
+.plan .p{font-size:1.6rem;font-weight:800}
+.status{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:12.5px;font-weight:800}
+.status.activa{background:#e3f1cf;color:#3d5a12}.status.pausada{background:#fff1c7;color:#7a5600}.status.cancelada{background:#fde2d3;color:#9a3412}.status.fallido{background:#fee2e2;color:#991b1b}.status.vence{background:#e0ecff;color:#1e3a8a}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
+.next div{background:var(--bg);border-radius:14px;padding:.7rem .8rem}.next small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.next b{font-size:1.05rem}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.b{border:1.5px solid var(--olive);background:#fff;color:var(--olive);border-radius:12px;padding:.65rem .8rem;font:700 14px "Bricolage Grotesque";cursor:pointer;text-align:center}
+.b.fill{background:var(--olive);color:#fff}.b.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}.b.red{border-color:var(--bad);color:var(--bad)}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.5rem 0 .8rem}
+.sz{border:2px solid var(--line);border-radius:14px;padding:.6rem;cursor:pointer;text-align:center;background:#fff;font:inherit}
+.sz.on{border-color:var(--olive);background:#f3f7e8}.sz b{display:block}.sz small{color:var(--mute)}
+.hist{display:grid;gap:.4rem;font-size:14px}
+.hist div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.35rem 0;gap:.5rem}
+.panel{display:none;margin-top:1rem;background:var(--bg);border-radius:16px;padding:1rem}
+.panel.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.45rem .7rem;font:600 13.5px "Bricolage Grotesque";cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.offer{background:#fff;border:2px dashed var(--sun);border-radius:16px;padding:1rem;margin-top:.7rem}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-bottom:1rem}
+.kpis button{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:.8rem;text-align:left;cursor:pointer;font:inherit}
+.kpis button.on{border-color:var(--olive);box-shadow:0 0 0 3px rgba(92,107,47,.15)}
+.kpis b{display:block;font-size:1.5rem}.kpis small{color:var(--mute);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+tr.me{background:#fffbe9}
+td .b{padding:.3rem .55rem;font-size:12.5px}
+.scroll{overflow:auto}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.acts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div><b>🥬 Huerto Mantagua</b> <small>caja de verduras orgánicas por suscripción · ficticio</small></div>
+ <div class="sw" data-why="vistas"><button type="button" class="on" data-v="cli">Soy cliente</button><button type="button" data-v="com">Soy el comercio</button><span class="why-slot"></span></div>
+</div>
+<div class="wrap">
+ <section class="view on" id="cli">
+  <div class="g2">
+   <div class="card">
+    <h2 data-why="plan"><span>Mi suscripción</span> <span class="status" id="stBadge"></span></h2>
+    <div class="plan"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=60" alt=""><div><div id="pName" style="font-weight:700;font-size:1.1rem"></div><div class="p" id="pPrice"></div><div style="color:var(--mute);font-size:14px" id="pFreq"></div></div></div>
+    <div class="next" data-why="proximo"><div><small>Próximo cobro</small><b id="nCobro"></b></div><div><small>Próxima entrega</small><b id="nEntrega"></b></div></div>
+    <div class="acts" id="acts">
+     <button class="b" type="button" data-p="cambiar">🔁 Cambiar caja</button>
+     <button class="b" type="button" data-p="fecha">📅 Cambiar día</button>
+     <button class="b" type="button" id="skip">⏭️ Saltar próxima</button>
+     <button class="b sun" type="button" data-p="pausa" id="bPausa">⏸️ Pausar</button>
+     <button class="b red" type="button" data-p="cancelar" style="grid-column:1/-1">Cancelar suscripción</button>
+    </div>
+    <div class="panel" id="pn-cambiar"><h2 data-why="cambiar"><span>Elige tu caja</span></h2><div class="sizes" id="sizes"></div><div class="chips" id="freqs"></div><button class="b fill" type="button" onclick="closeP()">Listo</button></div>
+    <div class="panel" id="pn-fecha"><h2>Día de entrega</h2><div class="chips" id="dias"></div><p style="font-size:13px;color:var(--mute)">Reparto en Concón, Reñaca y Viña del Mar (demo).</p></div>
+    <div class="panel" id="pn-pausa"><h2 data-why="pausa"><span>¿Por cuánto tiempo?</span></h2><div class="chips" id="pausas"></div></div>
+    <div class="panel" id="pn-cancelar"><h2 data-why="retencion"><span>Antes de irte, ¿por qué cancelas?</span></h2><div class="chips" id="motivos"></div><div id="oferta"></div></div>
+    <div class="panel" id="pn-reactivar"><p>Tu suscripción está detenida. Puedes volver cuando quieras, con el mismo plan.</p><button class="b fill" type="button" onclick="reactivar()" style="margin-top:.6rem">▶️ Reactivar</button></div>
+   </div>
+   <div class="card">
+    <h2 data-why="historial"><span>Historial</span></h2>
+    <div class="hist" id="hist"></div>
+    <p style="margin-top:.8rem"><span class="dk-sim">Simulación · en tu negocio sí se cobra y se avisa</span></p>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="com">
+  <div class="kpis" data-why="kpis" id="kpis"></div>
+  <div class="card">
+   <h2 data-why="tabla"><span>Suscripciones</span> <small id="mrr" style="font-weight:600;color:var(--mute);font-size:14px;margin-left:.4rem"></small></h2>
+   <div class="scroll"><table><thead><tr><th>Cliente</th><th>Caja</th><th>Zona</th><th>Próximo cobro</th><th>Estado</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+   <p style="margin-top:.8rem"><span class="dk-sim">Simulación · clientes ficticios, ningún cobro real</span></p>
+  </div>
+ </section>
+</div>
+<script src="demo-kit.js"></script>
+<script>
+window.WHY={
+ vistas:{t:"Dos lados del mismo sistema",d:"Lo que hace el cliente (pausar, cambiar, cancelar) aparece al tiro en el panel del comercio. Prueba cambiar algo como cliente y luego mira la fila “Tú (demo)”."},
+ plan:{t:"Todo claro en una tarjeta",d:"Qué recibe, cuánto paga y cada cuánto. La claridad baja los reclamos y los contracargos."},
+ proximo:{t:"Fechas a la vista",d:"El cliente sabe cuándo se le cobra y cuándo llega. Nadie se siente “cobrado por sorpresa”, que es la primera causa de cancelación."},
+ cambiar:{t:"Bajar de plan en vez de irse",d:"Si la caja es mucha, puede cambiarla a una más chica o espaciar entregas. Es un cliente que se queda pagando menos, en vez de perderlo."},
+ pausa:{t:"Pausar en vez de cancelar",d:"Vacaciones o un mes apretado no tienen por qué ser una baja. La pausa tiene fecha de regreso automática."},
+ retencion:{t:"Oferta de retención según el motivo",d:"Si dice “muy caro”, se ofrece descuento o caja chica; si “viajo”, una pausa; si “sobra comida”, entregas cada dos semanas. Una oferta que responde a su motivo real convence mucho más que un descuento genérico."},
+ historial:{t:"Historial transparente",d:"Cada cambio, cobro y entrega queda registrado. Genera confianza y evita discusiones."},
+ kpis:{t:"Lo que importa del negocio",d:"Activas, pausadas, por cobrar en los próximos días, cobros fallidos y canceladas. Toca un número para filtrar la tabla."},
+ tabla:{t:"Acciones antes de perder al cliente",d:"Un cobro fallido se reintenta o se avisa al cliente antes de que se dé de baja solo. Un cliente pausado recibe un recordatorio antes de volver."}
+};
+var SIZES={chica:["Caja chica",12900,"1-2 personas"],mediana:["Caja mediana",18900,"3-4 personas"],grande:["Caja grande",25900,"5+ personas"]};
+var FREQ={semanal:["Semanal",7],quincenal:["Cada 2 semanas",14],mensual:["Mensual",28]};
+var DIAS=["Martes","Jueves","Sábado"];
+function ad(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d;}
+function f(d){return d.toLocaleDateString("es-CL",{weekday:"short",day:"numeric",month:"short"});}
+var ME={n:"Tú (demo)",size:"mediana",freq:"quincenal",dia:"Jueves",zona:"Reñaca",st:"activa",cobro:ad(3),entrega:ad(5),desc:0,hasta:null};
+var H=[[ad(-11),"Entrega recibida · Caja mediana"],[ad(-12),"Cobro aprobado · "+DK.clp(18900)],[ad(-25),"Entrega recibida · Caja mediana"],[ad(-26),"Cobro aprobado · "+DK.clp(18900)]];
+var L=[
+ {n:"Catalina V.",size:"grande",freq:"semanal",zona:"Concón",st:"activa",cobro:ad(1)},
+ {n:"Diego M.",size:"chica",freq:"quincenal",zona:"Viña del Mar",st:"fallido",cobro:ad(0)},
+ {n:"Paula R.",size:"mediana",freq:"semanal",zona:"Reñaca",st:"pausada",cobro:ad(18)},
+ {n:"Felipe A.",size:"mediana",freq:"mensual",zona:"Concón",st:"activa",cobro:ad(2)},
+ {n:"Antonia S.",size:"chica",freq:"semanal",zona:"Viña del Mar",st:"activa",cobro:ad(6)},
+ {n:"Benjamín T.",size:"grande",freq:"quincenal",zona:"Quilpué",st:"cancelada",cobro:null},
+ {n:"Martina L.",size:"mediana",freq:"quincenal",zona:"Reñaca",st:"activa",cobro:ad(9)},
+ {n:"Sebastián C.",size:"chica",freq:"mensual",zona:"Viña del Mar",st:"activa",cobro:ad(12)}
+];
+function price(s){var p=SIZES[s.size][1];if(s.desc)p=Math.round(p*(1-s.desc));return p;}
+function hist(t){H.unshift([ad(0),t]);}
+var openP=null,filtro="todas";
+function renderCli(){
+ var s=ME;document.getElementById("stBadge").className="status "+s.st;document.getElementById("stBadge").textContent=s.st;
+ document.getElementById("pName").textContent=SIZES[s.size][0]+" · "+SIZES[s.size][2];
+ document.getElementById("pPrice").innerHTML=DK.clp(price(s))+(s.desc?' <small style="font-size:13px;color:var(--olive)">('+Math.round(s.desc*100)+'% off por 2 cobros)</small>':'');
+ document.getElementById("pFreq").textContent=FREQ[s.freq][0]+" · reparto los "+s.dia.toLowerCase()+" · "+s.zona;
+ document.getElementById("nCobro").textContent=s.st==="activa"?f(s.cobro):(s.st==="pausada"?"en pausa hasta "+f(s.hasta):"—");
+ document.getElementById("nEntrega").textContent=s.st==="activa"?f(s.entrega):"—";
+ var act=s.st==="activa";document.querySelectorAll("#acts button").forEach(function(b){b.disabled=!act;});
+ document.getElementById("pn-reactivar").classList.toggle("on",!act);
+ document.getElementById("sizes").innerHTML=Object.keys(SIZES).map(function(k){return '<button type="button" class="sz'+(s.size===k?" on":"")+'" onclick="setSize(\''+k+'\')"><b>'+SIZES[k][0]+'</b><small>'+SIZES[k][2]+'</small><div>'+DK.clp(SIZES[k][1])+'</div></button>';}).join("");
+ document.getElementById("freqs").innerHTML=Object.keys(FREQ).map(function(k){return '<button type="button" class="'+(s.freq===k?"on":"")+'" onclick="setFreq(\''+k+'\')">'+FREQ[k][0]+'</button>';}).join("");
+ document.getElementById("dias").innerHTML=DIAS.map(function(d){return '<button type="button" class="'+(s.dia===d?"on":"")+'" onclick="setDia(\''+d+'\')">'+d+'</button>';}).join("");
+ document.getElementById("pausas").innerHTML=[1,2,4].map(function(w){return '<button type="button" onclick="pausar('+w+')">'+w+' semana'+(w>1?"s":"")+'</button>';}).join("");
+ document.getElementById("hist").innerHTML=H.slice(0,9).map(function(h){return '<div><span>'+h[1]+'</span><small style="color:var(--mute);white-space:nowrap">'+f(h[0])+'</small></div>';}).join("");
+ DK.scan();
+}
+function show(p){openP=openP===p?null:p;document.querySelectorAll(".panel").forEach(function(x){if(x.id!=="pn-reactivar")x.classList.toggle("on",x.id==="pn-"+openP)});if(p==="cancelar"){motivos();}DK.scan();}
+function closeP(){openP=null;document.querySelectorAll(".panel").forEach(function(x){if(x.id!=="pn-reactivar")x.classList.remove("on")});}
+document.querySelectorAll("#acts [data-p]").forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+function setSize(k){if(ME.size===k)return;var a=SIZES[ME.size][0];ME.size=k;hist("Cambio de "+a+" a "+SIZES[k][0]);renderAll();DK.toast("Caja cambiada: desde el próximo cobro pagas "+DK.clp(price(ME)));}
+function setFreq(k){ME.freq=k;ME.entrega=ad(5);hist("Frecuencia: "+FREQ[k][0]);renderAll();DK.toast("Frecuencia: "+FREQ[k][0]);}
+function setDia(d){ME.dia=d;var off={Martes:2,Jueves:4,Sábado:6}[d];var t=ad(0),n=(off-t.getDay()+7)%7||7;ME.entrega=ad(n);ME.cobro=ad(Math.max(1,n-2));hist("Día de entrega: "+d);closeP();renderAll();DK.toast("Entregas los "+d.toLowerCase()+". Próxima: "+f(ME.entrega));}
+document.getElementById("skip").onclick=function(){var dd=FREQ[ME.freq][1];ME.entrega=new Date(+ME.entrega+dd*864e5);ME.cobro=new Date(+ME.cobro+dd*864e5);hist("Saltó una entrega");renderAll();DK.toast("Listo: no se cobra ni se entrega esta vez. Próxima: "+f(ME.entrega));};
+function pausar(w){ME.st="pausada";ME.hasta=ad(w*7);hist("Pausa por "+w+" semana"+(w>1?"s":"")+" (vuelve el "+f(ME.hasta)+")");closeP();renderAll();DK.toast("⏸️ En pausa. Te avisamos 2 días antes de volver · <i>simulación</i>");}
+function reactivar(){ME.st="activa";ME.cobro=ad(2);ME.entrega=ad(4);hist("Suscripción reactivada");renderAll();DK.toast("▶️ ¡Bienvenido de vuelta!");}
+var MOT={caro:["💸 Está muy caro","Te dejamos 20% de descuento en los próximos 2 cobros, o puedes pasar a la caja chica.",function(){ME.desc=.2;hist("Aceptó 20% off por 2 cobros");}],
+ viaje:["✈️ Me voy de viaje","¿Y si mejor pausamos? Tu caja vuelve sola cuando regreses, sin perder tu precio.",function(){pausar(4);}],
+ sobra:["🥕 Me sobra comida","Te proponemos entregas cada dos semanas o una caja más chica.",function(){ME.freq="quincenal";ME.size="chica";hist("Cambió a caja chica cada 2 semanas");}],
+ calidad:["😕 No me gustó algo","Lo sentimos. Te reponemos la próxima caja sin costo y te escribimos para saber qué falló.",function(){hist("Aceptó caja de reposición");}],
+ otro:["Otro motivo","Gracias por contarnos. Te dejamos las puertas abiertas.",null]};
+var motSel=null;
+function motivos(){document.getElementById("motivos").innerHTML=Object.keys(MOT).map(function(k){return '<button type="button" class="'+(motSel===k?"on":"")+'" onclick="motivo(\''+k+'\')">'+MOT[k][0]+'</button>';}).join("");document.getElementById("oferta").innerHTML="";if(motSel)motivo(motSel,1);}
+function motivo(k,silent){motSel=k;if(!silent)motivos();var m=MOT[k];document.getElementById("oferta").innerHTML='<div class="offer"><b>'+(m[2]?"Una propuesta para ti":"Entendido")+'</b><p style="margin:.4rem 0 .8rem">'+m[1]+'</p><div class="acts">'+(m[2]?'<button class="b fill" type="button" onclick="aceptar()">Me quedo ✓</button>':'')+'<button class="b red" type="button" onclick="cancelar()">Cancelar igual</button></div></div>';}
+function aceptar(){var fn=MOT[motSel][2];motSel=null;closeP();fn();renderAll();DK.toast("🎉 Cliente retenido. En el panel del comercio queda registrado.");}
+function cancelar(){ME.st="cancelada";hist("Canceló · motivo: "+MOT[motSel][0].replace(/^\S+\s/,""));motSel=null;closeP();renderAll();DK.toast("Suscripción cancelada · el comercio ve el motivo para mejorar");}
+// comercio
+function rows(){return [ME].concat(L);}
+function porCobrar(s){return s.st==="activa"&&s.cobro&&(s.cobro-ad(0))/864e5<=3;}
+function renderCom(){
+ var R=rows(),c={todas:R.length,activa:R.filter(function(s){return s.st==="activa"}).length,pausada:R.filter(function(s){return s.st==="pausada"}).length,vence:R.filter(porCobrar).length,fallido:R.filter(function(s){return s.st==="fallido"}).length,cancelada:R.filter(function(s){return s.st==="cancelada"}).length};
+ var K=[["activa","Activas"],["pausada","Pausadas"],["vence","Cobro en ≤3 días"],["fallido","Cobro fallido"],["cancelada","Canceladas"]];
+ document.getElementById("kpis").innerHTML=K.map(function(k){return '<button type="button" class="'+(filtro===k[0]?"on":"")+'" onclick="filt(\''+k[0]+'\')"><b>'+c[k[0]]+'</b><small>'+k[1]+'</small></button>';}).join("")+'<span class="why-slot"></span>';
+ var mrr=R.filter(function(s){return s.st==="activa"}).reduce(function(a,s){return a+price(s)*(28/FREQ[s.freq][1])},0);
+ document.getElementById("mrr").textContent="Ingreso mensual estimado (demo): "+DK.clp(mrr)+(filtro!=="todas"?" · filtro: "+filtro+" (toca de nuevo para ver todas)":"");
+ var list=R.filter(function(s){return filtro==="todas"||(filtro==="vence"?porCobrar(s):s.st===filtro)});
+ document.getElementById("tb").innerHTML=list.map(function(s,i){var idx=R.indexOf(s);var st=s.st;var lab=porCobrar(s)?'<span class="status vence">cobro pronto</span> ':'';var act=st==="fallido"?'<button class="b" onclick="accion('+idx+',\'retry\')">Reintentar cobro</button>':st==="pausada"?'<button class="b" onclick="accion('+idx+',\'remind\')">Recordar regreso</button>':st==="cancelada"?'<button class="b" onclick="accion('+idx+',\'winback\')">Oferta de regreso</button>':porCobrar(s)?'<button class="b" onclick="accion('+idx+',\'notice\')">Avisar cobro</button>':'';
+  return '<tr class="'+(s===ME?"me":"")+'"><td><b>'+DK.esc(s.n)+'</b></td><td>'+SIZES[s.size][0].replace("Caja ","")+' · '+FREQ[s.freq][0].toLowerCase()+'</td><td>'+s.zona+'</td><td>'+(st==="activa"||st==="fallido"?f(s.cobro):st==="pausada"?"pausa":"—")+'</td><td>'+lab+'<span class="status '+st+'">'+st+'</span></td><td>'+act+'</td></tr>';}).join("")||'<tr><td colspan="6" style="color:var(--mute)">Nada en este filtro.</td></tr>';
+ DK.scan();
+}
+function filt(k){filtro=filtro===k?"todas":k;renderCom();}
+function accion(i,a){var s=rows()[i],nm=s.n.split(" ")[0];
+ if(a==="retry"){s.st="activa";s.cobro=ad(14);DK.toast("💳 Reintento aprobado para "+DK.esc(nm)+" · <i>simulación</i>");}
+ else if(a==="remind")DK.toast("📲 Recordatorio a "+DK.esc(nm)+": “Tu caja vuelve pronto, ¿quieres cambiar algo?” · <i>simulación</i>");
+ else if(a==="winback")DK.toast("📲 Oferta a "+DK.esc(nm)+": “Vuelve con 30% en tu primera caja” · <i>simulación</i>");
+ else DK.toast("📲 Aviso a "+DK.esc(nm)+": “Mañana se renueva tu caja, puedes saltarla aquí” · <i>simulación</i>");
+ renderCom();}
+function renderAll(){renderCli();renderCom();}
+document.querySelectorAll(".sw [data-v]").forEach(function(b){b.onclick=function(){document.querySelectorAll(".sw [data-v]").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===b.dataset.v)});renderAll();};});
+renderAll();
+</script>
+</body>
+</html>
